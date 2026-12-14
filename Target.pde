@@ -1,7 +1,6 @@
 class Target {
   PVector targetPos;
-  PVector targetVel;
-  PVector targetAcl;
+  
 
    
   float crosshairPosx = mouseX;
@@ -29,6 +28,8 @@ class Target {
       return false;
     }
   }
+  
+  
 
   void hit () {
   }
