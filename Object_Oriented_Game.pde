@@ -62,7 +62,7 @@ void makeCrosshair () {
   line(mouseX -7, mouseY - 7, mouseX+7, mouseY +7);
   line(mouseX +7, mouseY - 7, mouseX-7, mouseY +7);
 }
-
+//CITATION: altered from the week 13 pop quiz lines 32, 38 
 void mousePressed() {
   if (gameStart == 0) {
     gameStart ++;
