@@ -3,7 +3,7 @@ Target[] targets = new Target[10];
 
 float score;
 float targetsUp = 9;
-
+int gameStart;
 void setup () {
   size (400, 400) ;
   background(255);
@@ -21,9 +21,16 @@ void setup () {
 
 void draw () {
   background(255);
-
-  makeCrosshair();
-  targetSpawn();
+  if (gameStart == 0) {
+    mainMenu();
+  }
+  
+  else {
+    background(255); 
+    runGame();
+    
+  }
+    
 }
 
 void targetSpawn () {
@@ -57,6 +64,10 @@ void makeCrosshair () {
 }
 
 void mousePressed() {
+  if (gameStart == 0) {
+    gameStart ++;
+    runGame();
+  }
   for (int i = targets.length - 1; i >= 0; i--) {
     if (targets[i] != null && targets[i].isMouseOver() == true) {
       targets[i] = null;
@@ -68,4 +79,23 @@ void mousePressed() {
       movingTarget[i] = null;
     }
   }
+}
+
+
+void keyPressed () {
+  if (key == 'r') {
+    gameStart = 0;
+    mainMenu();
+  }
+}
+void runGame() {
+  makeCrosshair();
+  targetSpawn();
+}
+
+void mainMenu () {
+  fill(0);
+  textSize(15);
+  textAlign(CENTER);
+  text("click to start, press r to restart", 200, 200);
 }
